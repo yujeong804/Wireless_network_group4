@@ -1,0 +1,1 @@
+Representative handwritten calculation images.
