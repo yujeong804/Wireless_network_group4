@@ -124,23 +124,23 @@ For larger fleets, neighboring cells can be grouped into larger location areas. 
 
 Each location update:
 
-- Occupies resources for 0.5 s
+- Occupies the allocated resource for 0.5 s
 - Requires four processing transactions
 
 The allocated processing capacity is 1,728 transactions/h.
 
-For the 10-bus baseline:
+For the 10-bus baseline, the three-location-area configuration produces:
 
 - Offered load: 0.0333 Erlangs
 - Processing workload: 960 transactions/h
 - Processing utilization: 55.56%
 
-For a 30-bus fleet:
+For the 30-bus stress condition:
 
-- Baseline utilization: 166.67%
+- Baseline three-location-area utilization: 166.67%
 - Revised two-location-area utilization: 83.33%
 
-The two-location-area configuration is recommended for the larger fleet.
+The baseline three-location-area configuration is retained for the 10-bus service. For a larger fleet, neighboring cells are combined into two location areas. This redesign reduces the processing utilization, although additional processing and network resources may still be required.
 
 ## 9. Handoff Model
 
@@ -163,16 +163,44 @@ A 4-dB margin is infeasible because it triggers the handoff beyond the assumed 1
 
 ## 10. Parameter-Sweep Figures
 
-The parameter-sweep figures vary one parameter while keeping the remaining parameters fixed.
+The parameter-sweep figures vary one design parameter while keeping the remaining network parameters fixed. Each figure shows the resulting performance trend and identifies the selected operating point or design limit.
 
-- Figure 12: Bus-report period versus uplink demand and distance between reports
-- Figure 13: Downlink rate versus user-delivery delay
-- Figure 14: Uplink resource allocation versus bus-to-server delay
-- Figure 15: Bus speed versus location-update demand
-- Figure 16: Fleet size versus processing utilization
-- Figure 17: RSS handoff margin versus handoff time margin
+- Figure 12: Bus-report period versus average uplink demand and distance between reports
+  - Reporting-period range: 5–10 s
+  - The average uplink demand decreases from 3.2 to 1.6 kbit/s.
+  - The distance between reports increases from 83.3 to 166.7 m.
+  - The 5-s reporting period is retained to provide more frequent location updates.
 
-The calculation notes and supporting tables for these figures are included in the calculations and handwritten folders.
+- Figure 13: User-delivery delay versus downlink rate
+  - Downlink-rate range: 100–1,000 kbit/s
+  - The 2-s delay requirement is satisfied at approximately 344 kbit/s.
+  - The selected 500-kbit/s Route A downlink gives a modeled delay of 1.593 s.
+
+- Figure 14: Bus-to-server delay versus uplink resource allocation
+  - Resource-allocation range: 2–5%
+  - The modeled delay decreases from 3.153 s at 2% to 1.349 s at 5%.
+  - The minimum feasible allocation is approximately 3.24%.
+  - The 5% allocation is retained to provide additional delay margin under congestion.
+
+- Figure 15: Location-update demand versus bus speed
+  - Bus-speed range: 10–60 km/h
+  - Location-update demand increases from 40 to 240 LUs/h.
+  - The 60-km/h operating point is used as the conservative mobility condition.
+
+- Figure 16: Processing utilization versus fleet size
+  - Fleet-size range: 5–30 buses
+  - The baseline three-location-area configuration exceeds the 100% capacity limit at approximately 18 buses.
+  - At 30 buses, baseline utilization reaches 166.67%.
+  - The revised two-location-area configuration reduces utilization to 83.33% at 30 buses.
+  - The three-location-area design is retained for the 10-bus baseline, while the two-location-area design is considered for the larger fleet.
+
+- Figure 17: Handoff time margin versus RSS handoff margin
+  - RSS-margin range: 0–4 dB
+  - Increasing the RSS margin reduces the time available for handoff completion.
+  - The selected 2-dB margin leaves 4.27 s before the assumed cell boundary.
+  - A 4-dB margin triggers handoff beyond the assumed boundary and is therefore infeasible.
+
+The calculation notes and supporting tables for Figures 12–17 are included in the calculations and handwritten folders.
 
 ## 11. Repository Contents
 
